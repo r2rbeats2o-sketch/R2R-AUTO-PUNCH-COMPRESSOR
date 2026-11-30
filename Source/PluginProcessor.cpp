@@ -45,7 +45,7 @@ void R2RAutoPunchCompressorAudioProcessor::processBlock(juce::AudioBuffer<float>
   float mono=0;
   for(int c=0;c<chs;++c){const float dry=b.getSample(c,i); float y=dry+(dry*gain-dry)*wet;
    y=ceiling*std::tanh(y/juce::jmax(0.001f,ceiling)); b.setSample(c,i,y); mono+=y; op=juce::jmax(op,std::abs(y)); osq+=double(y)*y;}
-  mono/=float(juce::jmax(1,chs)); bucketMin=juce::jmin(bucketMin,mono); bucketMax=juce::jmax(bucketMax,mono);
+  mono/=float(juce::jmax(1,chs)); if(decimator==0){bucketMin=bucketMax=mono;}else{bucketMin=juce::jmin(bucketMin,mono);bucketMax=juce::jmax(bucketMax,mono);}
   if(++decimator>=8){decimator=0;int next=(writePos.load(std::memory_order_relaxed)+1)%waveformSize;
    waveMin[next].store(bucketMin); waveMax[next].store(bucketMax); writePos.store(next,std::memory_order_release); bucketMin=bucketMax=0;}
  }
