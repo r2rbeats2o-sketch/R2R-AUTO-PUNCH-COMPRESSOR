@@ -61,7 +61,7 @@ bool R2RAutoPunchCompressorAudioProcessor::isBusesLayoutSupported(const BusesLay
 void R2RAutoPunchCompressorAudioProcessor::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer&)
 {
  juce::ScopedNoDenormals noDenormals; const int chs=getTotalNumInputChannels(), n=b.getNumSamples();
- for(int c=getTotalOutputChannels();c<b.getNumChannels();++c)b.clear(c,0,n);
+ for(int c=getTotalNumOutputChannels();c<b.getNumChannels();++c)b.clear(c,0,n);
  const float amount=parameters.getRawParameterValue("amount")->load()/100, punch=parameters.getRawParameterValue("punch")->load()/100;
  const float speed=parameters.getRawParameterValue("speed")->load()/100, wet=parameters.getRawParameterValue("mix")->load()/100;
  const float out=juce::Decibels::decibelsToGain(parameters.getRawParameterValue("output")->load());
