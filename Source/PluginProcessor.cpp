@@ -39,7 +39,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout R2RAutoPunchCompressorAudioP
  p.add(std::make_unique<P>("speed","Release Speed",juce::NormalisableRange<float>(0,100,0.1f),50));
  p.add(std::make_unique<P>("mix","Mix",juce::NormalisableRange<float>(0,100,0.1f),100));
  p.add(std::make_unique<P>("output","Output",juce::NormalisableRange<float>(-12,12,0.1f),0));
- p.add(std::make_unique<P>("ceiling","Ceiling",juce::NormalisableRange<float>(-12,0,0.1f),-0.3f); return p;
+ p.add(std::make_unique<P>("ceiling","Ceiling",juce::NormalisableRange<float>(-12,0,0.1f),-0.3f)); return p;
 }
 void R2RAutoPunchCompressorAudioProcessor::prepareToPlay(double sr,int samplesPerBlock)
 {
