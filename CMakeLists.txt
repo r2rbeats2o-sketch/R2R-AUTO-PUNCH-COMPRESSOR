@@ -11,6 +11,7 @@ juce_add_plugin(R2RAutoPunchCompressor
  FORMATS VST3 Standalone PRODUCT_NAME "R2R Auto Punch Compressor"
  IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
  EDITOR_WANTS_KEYBOARD_FOCUS FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
+juce_generate_juce_header(R2RAutoPunchCompressor)
 target_sources(R2RAutoPunchCompressor PRIVATE Source/PluginProcessor.cpp Source/PluginProcessor.h Source/PluginEditor.cpp Source/PluginEditor.h)
 target_compile_definitions(R2RAutoPunchCompressor PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(R2RAutoPunchCompressor PRIVATE juce::juce_audio_utils juce::juce_dsp juce::juce_gui_extra
