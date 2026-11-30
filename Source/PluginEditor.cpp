@@ -34,7 +34,8 @@ void R2RAutoPunchCompressorAudioProcessorEditor::paint(juce::Graphics& g)
   g.setColour(juce::Colour(0xff9eb5c4));g.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));g.drawText(name,x,y-20,90,16,juce::Justification::left);
   g.setColour(juce::Colour(0xff09121c));g.fillRoundedRectangle(float(x),float(y),float(mw),float(mh),5);
   g.setColour(colour.withAlpha(0.32f));g.fillRoundedRectangle(float(x),float(y),mw*normDb(rms),float(mh),5);
-  g.setColour(colour);g.fillRoundedRectangle(float(x),float(y+3),mw*normDb(peak),4,2);\n  const float tpX=float(x)+mw*normDb(truePeak);g.setColour(juce::Colour(0xffffe08a));g.drawLine(tpX,float(y-2),tpX,float(y+mh+2),2.0f);
+  g.setColour(colour);g.fillRoundedRectangle(float(x),float(y+3),mw*normDb(peak),4,2);
+  const float tpX=float(x)+mw*normDb(truePeak);g.setColour(juce::Colour(0xffffe08a));g.drawLine(tpX,float(y-2),tpX,float(y+mh+2),2.0f);
   g.setColour(juce::Colour(0xff9eb5c4));g.setFont(juce::Font(juce::FontOptions(9)));g.drawText("-60",x,y+21,34,13,juce::Justification::left);
   g.drawText("-30",x+mw/2-15,y+21,34,13,juce::Justification::centred);g.drawText("0 dB",x+mw-40,y+21,40,13,juce::Justification::right);
   g.setColour(colour);g.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));g.drawText("PK "+juce::String(peak,1)+"   TP "+juce::String(truePeak,1)+"   RMS "+juce::String(rms,1)+" dB",x,y+38,mw,16,juce::Justification::left);};
