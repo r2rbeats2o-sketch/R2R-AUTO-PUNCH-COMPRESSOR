@@ -1,37 +1,34 @@
 # R2R Auto Punch Compressor
 
-A JUCE-based Windows VST3/Standalone compressor starter project focused on automatic level control while retaining transient impact.
+Professional JUCE-based Windows x64 VST3 / Standalone compressor project focused on preserving transient impact while controlling dynamics.
 
-## Current controls
-- **Auto Amount** — controls compression intensity.
-- **Kick Punch** — blends transient-preserving behavior to help retain attack.
-- **Release Speed** — adjusts detector attack/release timing.
-- **Mix** — dry/wet parallel blend.
-- **Output** — output trim.
-- **Ceiling** — simple sample-peak output limit.
-- **Gain Reduction** — live reduction readout.
+## Live metering and waveform
+- **Post-process waveform scope:** 512-bin scrolling display. Each bin captures the minimum and maximum signal level across an 8-sample window, so short transients are represented by a peak envelope rather than a single sampled point.
+- **Input / Output sample-peak meters:** measured directly from the audio samples.
+- **Input / Output RMS meters:** calculated from block mean-square energy and smoothed with attack/release ballistics.
+- **Gain-reduction meter:** reports the maximum calculated gain reduction within the current audio block.
+- **Meter display:** live 30 Hz UI refresh; audio-thread values are exchanged through atomics.
+
+## Controls
+- Auto Amount — compression intensity.
+- Kick Punch — transient emphasis blend.
+- Release Speed — detector timing.
+- Mix — dry/wet blend.
+- Output — output trim.
+- Ceiling — soft saturation ceiling.
 
 ## Build on Windows
-Requirements:
-- Visual Studio 2022 with Desktop development with C++
-- CMake 3.22+
-- Git
-- Internet access on first configure (CMake fetches JUCE 8.0.6)
+Requirements: Visual Studio 2022 (Desktop C++), CMake 3.22+, Git. First configure downloads JUCE 8.0.6.
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release --target R2RAutoPunchCompressor_VST3
 ```
 
-The VST3 output is normally placed under:
-`build/R2RAutoPunchCompressor_artefacts/Release/VST3/`
+VST3 output is normally under `build/R2RAutoPunchCompressor_artefacts/Release/VST3/`.
 
-## Important engineering note
-This is the first functional DSP/UI foundation, not a mastered or independently validated release build. Test it at conservative settings and compare bypass/loudness-matched playback. The current processor is a broadband compressor with transient emphasis; it does **not** isolate the kick from bass and does not include an external sidechain input yet. A dedicated low-frequency/kick detector and external sidechain routing are planned follow-up features.
+## Engineering status
+The metering added here is sample-peak and RMS metering, not oversampled true-peak metering. The processor remains a broadband compressor; it does not yet provide independent kick/bass band separation or an external sidechain input. The project has not yet been compiled or validated in a DAW. Test with conservative settings and compare bypass at matched loudness before production use.
 
-## Project identity
-- Product: R2R Auto Punch Compressor
-- Vendor: R2R Audio
-- Format: VST3 + Standalone
-- Target: Windows x64
-- UI: dark / cyan / neon red
+## Product
+R2R Audio · Dark / cyan / neon-red interface · VST3 + Standalone · Windows x64
